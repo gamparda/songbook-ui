@@ -1,13 +1,13 @@
 {
   "name": "streamer-songbook-ui",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "반응형 스트리머 노래책 UI 프로토타입",
+  "description": "회원·소셜 로그인과 계정 동기화를 지원하는 반응형 스트리머 노래책",
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.5"
   }
 }

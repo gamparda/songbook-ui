@@ -24,3 +24,13 @@ test('앨범 표지 검색과 저장 로직이 포함된다', () => {
   assert.match(html, /function findArtwork/);
   assert.match(html, /songbook-config/);
 });
+
+test('회원가입·소셜 로그인 UI와 계정 동기화 로직이 포함된다', () => {
+  for (const id of ['authOverlay', 'loginForm', 'registerForm', 'googleLogin', 'naverLogin', 'accountButton']) {
+    assert.match(html, new RegExp(`id=["']${id}["']`));
+  }
+  assert.match(html, /function initAuth/);
+  assert.match(html, /function syncSongbook/);
+  assert.match(html, /\/api\/auth\/oauth\/google/);
+  assert.match(html, /\/api\/auth\/oauth\/naver/);
+});

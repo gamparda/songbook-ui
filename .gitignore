@@ -2,3 +2,9 @@ node_modules/
 .DS_Store
 *.log
 songbook-ui.zip
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-shm
+data/*.db-wal
