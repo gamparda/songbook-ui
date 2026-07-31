@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>하밍 노래책</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap');
+  :root{--violet:#6557ff;--violet-soft:#efedff;--ink:#15151a;--muted:#747982;--line:#e7e7eb;--orange:#ff9800;--orange-line:#ffc56d;--orange-soft:#fff9ef;--panel:#fafafa}
+  *{box-sizing:border-box} body{margin:0;background:#f4f5f7;color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:14px}
+  button,input{font:inherit}.topbar{height:64px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;position:sticky;top:0;z-index:20}
+  .logo{display:flex;align-items:center;gap:8px;color:var(--violet);font-weight:900;font-size:20px;letter-spacing:-.7px}.logo-mark{font-size:29px;font-style:italic;letter-spacing:-10px;width:31px;overflow:hidden}.top-actions{display:flex;gap:16px;color:#737985;font-size:19px}
+  .shell{height:calc(100vh - 64px);margin:0 8px 8px;background:#fff;border:1px solid #ddd;border-radius:15px;display:grid;grid-template-columns:286px minmax(0,1fr);overflow:hidden}
+  aside{border-right:1px solid var(--line);overflow:auto}.profile{height:194px;padding:31px 24px 18px;text-align:center;position:relative}.share{position:absolute;right:28px;top:28px;font-size:20px}.avatar{width:88px;height:88px;margin:auto;border-radius:50%;background:radial-gradient(circle at 53% 42%,#fff 0 14%,transparent 15%),linear-gradient(145deg,#f8d9dd,#fff 45%,#d7c8fb);border:1px solid #eee;box-shadow:inset 0 -16px 22px #ead8e9;position:relative}.avatar:after{content:"♪";font-size:34px;color:#796dff;position:absolute;inset:27px 0 auto}.name{font-size:18px;font-weight:800;margin-top:10px}.verified{display:inline-grid;place-items:center;background:#00aa6c;color:#fff;width:16px;height:16px;border-radius:50%;font-size:11px}
+  .side-buttons{padding:0 22px 13px;display:grid;gap:8px}.wide-btn{height:32px;background:#fff;border:1px solid #ddd;border-radius:8px}.wide-btn.pro{border-color:#c8c2ff;color:#5948ff}
+  nav{padding:4px 11px 20px}.nav-item{height:46px;border:0;background:transparent;border-radius:24px;width:100%;display:flex;align-items:center;gap:17px;padding:0 13px;font-size:15px;text-align:left}.nav-item:hover{background:#f5f4ff}.nav-item.active{background:var(--violet-soft);color:#513eff;font-weight:800}.nav-icon{width:24px;font-size:23px;text-align:center}.new{font-size:9px;background:#ff8900;color:white;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+  main{min-width:0;overflow:auto}.page-title{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 50px;font-size:19px;font-weight:850;gap:8px}.help{border:1px solid #bdb7ff;color:#5449ff;background:#f3f1ff;border-radius:50%;width:28px;height:28px;font-weight:800}
+  .content{padding:32px 55px 42px}.upper{display:grid;grid-template-columns:288px minmax(550px,1fr);gap:24px}.filters{min-width:0}.search{height:37px;border:1px solid #ddd;box-shadow:0 1px 2px #ddd;border-radius:9px;display:flex;align-items:center;padding:0 12px;margin-bottom:27px}.search input{border:0;outline:0;width:100%;color:#555}.section-label{font-size:13px;font-weight:800;margin:0 0 8px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.chip{background:#fff;border:1px solid #e1e1e4;border-radius:8px;padding:5px 11px;font-size:12px}.chip.orange{border-color:#ff9e1b}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:5px}.difficulty label{height:24px;display:flex;align-items:center;gap:8px}.difficulty input{accent-color:#111;margin:0}.stars{color:#f8b400;font-size:17px;letter-spacing:1px}
+  .notices{display:grid;gap:16px}.notice{border:1px solid var(--orange-line);background:var(--orange-soft);border-radius:13px;padding:16px;line-height:1.65}.notice.request{min-height:80px;display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px}.notice-icon{width:38px;height:38px;border-radius:50%;background:#ffe3b1;display:grid;place-items:center;color:#f38a00;font-size:20px}.notice strong{font-weight:850}.notice small{color:#727780}.request-btn{height:34px;border:1px solid #ffc978;border-radius:9px;background:white;color:#ed7b00;font-weight:700;padding:0 15px}.rules{min-height:170px;display:grid;grid-template-columns:18px 1fr;gap:10px}.rules p{margin:0}.rule-gap{height:15px}
+  .global{display:flex;justify-content:flex-end;margin:22px 0 15px}.global button{background:#fff;border:1px solid #ddd;border-radius:20px;height:28px;padding:0 14px;color:#777;font-size:12px}
+  .library{background:#fbfbfc;border-radius:12px;padding:16px;min-height:490px}.library-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#6f7480}.controls{display:flex;gap:8px}.control{height:36px;min-width:38px;border:1px solid #dedee2;background:#fff;border-radius:8px;padding:0 12px;color:#222}.control.active{box-shadow:0 1px 2px #ddd}
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(128px,1fr));gap:18px 16px}.song{min-width:0}.cover{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:#ddd}.cover:before,.cover:after{content:"";position:absolute}.cover:after{inset:18% 20%;border:1px solid #ffffff85;box-shadow:0 3px 10px #0003}.cover.c1{background:linear-gradient(145deg,#fff7a9,#fff2a0)}.cover.c1:after{background:linear-gradient(#687d35,#d1ba52)}.cover.c2{background:radial-gradient(circle at 65% 42%,#eed5c1 0 25%,transparent 26%),linear-gradient(135deg,#f8f6ee,#dfbd9e)}.cover.c3{background:linear-gradient(145deg,#a9000d,#e63437 55%,#24a7b7)}.cover.c4{background:linear-gradient(135deg,#f4f4f2 55%,#f7a8a4 56%,#fff)}.cover.c5{background:linear-gradient(160deg,#e9e4da,#c9bda8)}.cover.c6{background:linear-gradient(160deg,#034a81,#2c9eb3 45%,#f4d06f)}.cover.c7{background:linear-gradient(145deg,#b7a38c,#eee)}.cover.c8{background:linear-gradient(145deg,#0b358a,#54bbff)}.cover.c9{background:linear-gradient(145deg,#f3d8cd,#934b53)}.cover.c10{background:radial-gradient(circle,#163dd3 0 25%,#080818 26% 100%)}.cover.c11{background:repeating-radial-gradient(circle,#d83d38 0 14px,#f0d3aa 15px 28px)}.cover.c12{background:linear-gradient(145deg,#fafafa,#d6d6d6)}
+  .heart{position:absolute;right:9px;top:9px;width:29px;height:29px;border-radius:50%;background:#ffffffdf;border:1px solid #ddd;display:grid;place-items:center;color:#98a0ab;font-size:19px;z-index:2}.song h3{font-size:15px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{color:#747a86;font-size:12px;height:18px}.genre{display:inline-block;background:#ffa400;color:#111;border-radius:8px;font-size:11px;font-weight:700;padding:4px 9px;margin:5px 0}.rating{display:block;color:#f6ae00;letter-spacing:1px;font-size:14px}
+  @media(max-width:1280px){.grid{grid-template-columns:repeat(4,minmax(128px,1fr))}.upper{grid-template-columns:240px minmax(430px,1fr)}.content{padding-left:30px;padding-right:30px}}
+  @media(max-width:850px){.shell{grid-template-columns:76px 1fr}aside .profile,aside .side-buttons{display:none}.nav-item{justify-content:center;padding:0}.nav-item span:not(.nav-icon),.new{display:none}.upper{grid-template-columns:1fr}.content{padding:22px}.grid{grid-template-columns:repeat(2,1fr)}.page-title{padding:0 24px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo"><span class="logo-mark">〽</span>MELOMING</div><div class="top-actions"><span>♧</span><span>♙</span><span>▦</span></div></header>
+<div class="shell">
+<aside>
+  <section class="profile"><span class="share">♧</span><div class="avatar"></div><div class="name">하밍 <span class="verified">✓</span></div></section>
+  <div class="side-buttons"><button class="wide-btn">☆ 즐겨찾기 1</button><button class="wide-btn pro">♔ PRO 선물</button></div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div class="page-title">♫ 노래책 <button class="help">?</button></div>
+  <div class="content">
+    <section class="upper">
+      <div class="filters">
+        <label class="search"><input placeholder="제목 또는 가수명 검색"><span>⌕</span></label>
+        <h4 class="section-label">카테고리</h4><div class="chips"><button class="chip orange"><i class="dot"></i>애교송&nbsp; 3</button><button class="chip orange"><i class="dot"></i>K-POP&nbsp; 35</button></div>
+        <h4 class="section-label">가수</h4><div class="chips" id="singers"></div>
+        <h4 class="section-label">난이도</h4><div class="difficulty"><label><input type="radio" name="level" checked> 전체</label><label><input type="radio" name="level"> <span class="stars">★</span></label><label><input type="radio" name="level"> <span class="stars">★★</span></label><label><input type="radio" name="level"> <span class="stars">★★★</span></label><label><input type="radio" name="level"> <span class="stars">★★★★</span></label><label><input type="radio" name="level"> <span class="stars">★★★★★</span></label></div>
+      </div>
+      <div class="notices">
+        <div class="notice request"><div class="notice-icon">▢</div><div><strong>현재 신청곡을 받고 있지 않아요</strong><br><small>스트리머에게 채팅으로 <b style="color:#ff8500">신청곡 모드를 켜달라고</b> 요청해보세요! 신청곡 모드가 켜지면 원하는 곡을 신청할 수 있어요.</small></div><button class="request-btn">ⓘ &nbsp; 신청 방법</button></div>
+        <div class="notice rules"><span style="color:#ffb84f">ⓘ</span><div><p>🧡 목 상태에 따라 부르기 힘든 노래는 거절될 수 있습니다<br>🧡 노래 추천은 팬카페 [노래추천] 게시판에 남겨주세요</p><div class="rule-gap"></div><p>❤️ 노래 완곡 or 1절 누적 100개<br>❤️ 어려운 곡 500개<br>❤️ "가수 - 노래제목" 둘 다 적어서 도전미션으로 신청해주세요</p></div></div>
+      </div>
+    </section>
+    <div class="global"><button>◎&nbsp; Not familiar with Korean? View on MELOMING Global ↗</button></div>
+    <section class="library"><div class="library-head"><span>총 38곡 중 38곡</span><div class="controls"><button class="control">⌁ 랜덤</button><button class="control active">▦</button><button class="control">☷</button><button class="control">⊞</button><button class="control">↗</button><button class="control">최신순⌃</button></div></div><div class="grid" id="songs"></div></section>
+  </div>
+</main>
+</div>
+<script>
+const nav=[['⌂','홈'],['♫','노래책'],['▦','캘린더','N'],['♔','선물하기','N'],['▰','노래클립'],['♜','랭킹'],['⚑','콘텐츠','N'],['♩','보이스커미션','N'],['▤','방명록'],['ⓘ','정보'],['♧','옷장','N'],['♢','방송규칙','N']];
+document.querySelector('#nav').innerHTML=nav.map((n,i)=>`<button class="nav-item ${i===1?'active':''}"><span class="nav-icon">${n[0]}</span><span>${n[1]}</span>${n[2]?'<b class="new">N</b>':''}</button>`).join('');
+const singers=[['아이유',6],['심규선',2],['10cm',1],['izi',1],['WOODZ',1],['경서',1],['나래',1],['넬',1],['뉴진스',1],['마크툽',1],['모트',1],['백예린',1],['불빨간사춘기',1],['브라운아이즈',1],['선돌',1],['전체 보기 (+17)','']];
+document.querySelector('#singers').innerHTML=singers.map(s=>`<button class="chip">${s[0]}&nbsp; <span style="color:#777">${s[1]}</span></button>`).join('');
+const songs=[['민들레','우효'],['물론','지아'],['오빠야','신현희와 김루트'],['밤편지','아이유'],['Madeleine Love','치즈'],['나의 X에게','경서'],['Square','백예린'],['Drowning','WOODZ'],['사랑했나봐','윤도현'],['Blue','볼빨간사춘기'],['고백','델리스파이스'],['Yours','데이먼스 이어']];
+document.querySelector('#songs').innerHTML=songs.map((s,i)=>`<article class="song"><div class="cover c${i+1}"><button class="heart">♡</button></div><h3>${s[0]}</h3><div class="artist">${s[1]}</div><span class="genre">K-POP</span><span class="rating">★★★</span></article>`).join('');
+document.addEventListener('click',e=>{if(e.target.closest('.heart')){const b=e.target.closest('.heart');b.textContent=b.textContent==='♡'?'♥':'♡';b.style.color=b.textContent==='♥'?'#6557ff':'#98a0ab'}if(e.target.closest('.nav-item')){document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));e.target.closest('.nav-item').classList.add('active')}});
+</script>
+</body>
+</html>
